@@ -509,7 +509,10 @@ function Studio({
             >
               <Building2 />
               {spec.market.region || "United Kingdom"}
-              <span>· {spec.market.codes.length} industries</span>
+              <span>
+                · {spec.market.codes.length}{" "}
+                {spec.market.codes.length === 1 ? "industry" : "industries"}
+              </span>
               <ChevronDown />
             </button>
             {locked ? (

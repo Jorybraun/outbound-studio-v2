@@ -75,6 +75,14 @@ test("open example, preview, inspect review, run, reload, compare and replay", a
   }
   await p.keyboard.press("Escape");
   await button(p, "Toggle theme").click();
+  await expect(button(p, "Preview")).toHaveCSS(
+    "background-color",
+    "rgb(22, 22, 22)",
+  );
+  await expect(button(p, "Run")).toHaveCSS(
+    "background-color",
+    "rgb(247, 246, 242)",
+  );
   await snap(p, "dark");
   await button(p, "Toggle theme").click();
   await button(p, "Preview").click();
@@ -88,6 +96,12 @@ test("open example, preview, inspect review, run, reload, compare and replay", a
   await button(p, "Run").press("Enter");
   await expect(p.locator(".floatleft")).toContainText("complete");
   await expect(p.locator(".floatright")).toContainText("All leads · 6");
+  await expect(p.locator(".graph .tile[data-id=review]")).toHaveCSS(
+    "height",
+    await p
+      .locator(".graph .tile[data-id=save]")
+      .evaluate((el) => getComputedStyle(el).height),
+  );
   await snap(p, "trace");
   await p.locator(".floatright").getByText("All leads · 6").click();
   await expect(p.locator("tbody tr")).toHaveCount(6);
@@ -139,13 +153,11 @@ test("create a card from an empty project, recover a bad header, edit nested con
   await p.goto("/");
   await button(p, "Add card").press("Enter");
   await p.getByRole("button", { name: /Discover companies/ }).press("Enter");
-  await p
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "broken.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from("company_name,number\nExample,1"),
-    });
+  await p.locator("input[type=file]").setInputFiles({
+    name: "broken.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("company_name,number\nExample,1"),
+  });
   await button(p, "Preview").click();
   await expect(p.locator(".alert")).toContainText("registration_number");
   await snap(p, "mapping-error");
@@ -215,13 +227,11 @@ test("step, pause and resume a 10,000-row market from the keyboard", async ({
         i +
         ",2026-01-01T00:00:00Z,London",
     ).join("\n");
-  await p
-    .getByLabel("Choose a company CSV")
-    .setInputFiles({
-      name: "load.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(csv),
-    });
+  await p.getByLabel("Choose a company CSV").setInputFiles({
+    name: "load.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(csv),
+  });
   const start = Date.now();
   await button(p, "Step").press("Enter");
   await expect(p.locator(".floatleft")).toContainText("paused");
@@ -245,4 +255,37 @@ test("step, pause and resume a 10,000-row market from the keyboard", async ({
     Date.now() - completed,
   );
   await snap(p, "ten-thousand");
+});
+
+test("restore a portable definition into another workspace and reproduce its cohort at a narrow viewport", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 720, height: 450 });
+  await p.goto("/");
+  await p.locator(".space").press("Enter");
+  await p.getByLabel("New workspace").fill("Portable");
+  await button(p, "Create workspace").press("Enter");
+  await expect(button(p, "Add card")).toBeVisible();
+  await button(p, "Workflow definition").press("Enter");
+  const download = p.waitForEvent("download");
+  await button(p, "Definition").press("Enter");
+  const file = await (await download).path();
+  await p.getByLabel("Import definition").setInputFiles(file);
+  await button(p, "Open as new draft").press("Enter");
+  await button(p, "Open workflow").first().press("Enter");
+  await button(p, "Read source").press("Enter");
+  await button(p, "Use fictional example").press("Enter");
+  await button(p, "Close drawer").press("Enter");
+  await button(p, "Toggle theme").press("Enter");
+  await button(p, "Preview").press("Enter");
+  await expect(p.getByRole("dialog")).toContainText("10 sampled of 10");
+  await p.keyboard.press("Escape");
+  await button(p, "Run").press("Enter");
+  await expect(p.locator(".floatleft")).toContainText("complete");
+  await p.locator(".floatright").getByText("All leads · 6").press("Enter");
+  await expect(p.locator("tbody tr")).toHaveCount(6);
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    720,
+  );
+  await snap(p, "narrow-results");
 });

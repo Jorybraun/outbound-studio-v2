@@ -88,7 +88,6 @@ button {
   border-radius: 7px;
   padding: 4px 7px;
   white-space: nowrap;
-  transition: background 0.13s;
 }
 button:hover:not(:disabled) {
   background: var(--wash);
@@ -1143,7 +1142,7 @@ dd a {
   display: inline;
   text-decoration: underline;
 }
-.review {
+section.review {
   border-top: 1px solid var(--line);
   margin-top: 20px;
 }

@@ -329,11 +329,13 @@ function Graph(
     const chips = {
       root: [
         s.source === "csv" ? "CSV" : "Companies House",
-        s.market.codes.length + " industries",
+        s.market.codes.length +
+          (s.market.codes.length === 1 ? " industry" : " industries"),
       ],
       market: [
         s.market.region || "United Kingdom",
-        s.market.codes.length + " sectors",
+        s.market.codes.length +
+          (s.market.codes.length === 1 ? " sector" : " sectors"),
       ],
       read: [
         s.source === "csv" ? "CSV import" : "Companies House",
@@ -346,7 +348,7 @@ function Graph(
       ],
       filter: [
         n?.mode === "all" ? "Match all" : "Match any",
-        (n?.rules?.length ?? 0) + " rules",
+        (n?.rules?.length ?? 0) + (n?.rules?.length === 1 ? " rule" : " rules"),
       ],
       review: ["Manual check"],
       save: ["Local list", "Deduplicate"],
