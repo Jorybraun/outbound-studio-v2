@@ -1,0 +1,11 @@
+company_name,jurisdiction,registration_number,industry_code,status,source_ref,observed_at,region
+Harbour Bank,GB,00120001,64191,active,example:bank-1,2026-01-08T09:10:00Z,London
+Westmoor Mining,GB,SC210002,05101,active,example:mine-1,2026-01-08T09:11:00Z,Fife
+Cairn Partners,GB,00120003,64191,active,example:bank-2,2026-01-08T09:12:00Z,London
+Harbour Bank,GB,00120001,64191,active,example:bank-1b,2026-01-08T09:13:00Z,London
+Oakmere Labs,GB,00120005,62012,active,example:tech-1,2026-01-08T09:14:00Z,Bristol
+Cairn Partners,GB,00120006,05101,active,example:mine-2,2026-01-08T09:15:00Z,Durham
+Bramble Bank,GB,00120007,64191,active,example:bank-3,2026-01-08T09:16:00Z,Leeds
+Fell Colliery,GB,00120008,05101,active,example:mine-3,2026-01-08T09:17:00Z,Durham
+Limehouse Bank,GB,,64191,active,example:bank-4,2026-01-08T09:18:00Z,London
+Larch Hill,GB,unknown,05101,active,example:mine-4,2026-01-08T09:19:00Z,Fife

@@ -1,0 +1,14 @@
+{
+  "name": "outbound-analyst",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "eve": "1.27.0",
+    "zod": "4.6.7",
+    "@vercel/connect": "2.9.2",
+    "ai": "7.1.20"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}

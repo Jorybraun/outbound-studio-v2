@@ -1,0 +1,7 @@
+company_name,jurisdiction,company_number,industry_code,status,source_ref,observed_at,region
+"North, East",GB,NI600101,05101;64191,active,example:h1,2025-06-01T00:00:00+01:00,Down
+"North, East",GB,09876543,64191,active,example:h2,2025-06-01T00:00:00Z,York
+Union,GB,sc101234,05101,active,example:h3,2025-06-01T00:00:00Z,Fife
+Union,GB,SC101234,05101,active,example:h4,2025-06-01T00:00:00Z,Fife
+Old Bank,GB,09876544,64191,dissolved,example:h5,2025-06-01T00:00:00Z,York
+No Date,GB,09876546,64191,active,example:h6,,Lancashire
